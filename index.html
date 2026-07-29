@@ -7,6 +7,11 @@
   <meta name="description" content="K&B Meble Na Wymiar — meble na wymiar w Jezioranach, Lidzbarku Warmińskim, Olsztynie i całej Warmii. Precyzja i jakość. Tel: 510 864 253" />
   <link rel="icon" type="image/jpeg" href="https://i.ibb.co/R4dgc0YM/576452299-122148394136830480-8016820208270532260-n.jpg" />
   
+  <!-- Image Host Preconnect & Hero Image Preload -->
+  <link rel="preconnect" href="https://i.ibb.co" crossorigin />
+  <link rel="dns-prefetch" href="https://i.ibb.co" />
+  <link rel="preload" as="image" href="https://i.ibb.co/P3Jyv2Y/629281341-122163487550830480-2203637219133305614-n.jpg" fetchpriority="high" />
+
   <!-- Google Fonts: Fraunces, Jost, Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -720,6 +725,8 @@
       background: var(--wood-dark);
       border: 1px solid var(--border-color);
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 280px;
     }
 
     .gallery-item:hover {
@@ -1219,7 +1226,6 @@
   <header class="navbar">
     <div class="container nav-container">
       <a href="#" class="brand">
-        <img src="https://i.ibb.co/R4dgc0YM/576452299-122148394136830480-8016820208270532260-n.jpg" alt="K&B Logo" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-title">K&B</span>
           <span class="brand-sub">MEBLE NA WYMIAR</span>
@@ -1464,7 +1470,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">01.</div>
           <a href="#img-1" class="gallery-link" title="Powiększ zdjęcie 01">
-            <img src="https://i.ibb.co/bM3Gwrbs/632675975-122163487562830480-141209355745124068-n.jpg" alt="K&B Realizacja 01" loading="lazy" />
+            <img src="https://i.ibb.co/bM3Gwrbs/632675975-122163487562830480-141209355745124068-n.jpg" alt="K&B Realizacja 01" loading="eager" decoding="async" fetchpriority="high" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1473,7 +1479,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">02.</div>
           <a href="#img-2" class="gallery-link" title="Powiększ zdjęcie 02">
-            <img src="https://i.ibb.co/9krFLLKH/628741366-122163487496830480-8774026852922712530-n.jpg" alt="K&B Realizacja 02" loading="lazy" />
+            <img src="https://i.ibb.co/9krFLLKH/628741366-122163487496830480-8774026852922712530-n.jpg" alt="K&B Realizacja 02" loading="eager" decoding="async" fetchpriority="high" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1482,7 +1488,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">03.</div>
           <a href="#img-3" class="gallery-link" title="Powiększ zdjęcie 03">
-            <img src="https://i.ibb.co/JWBF1nJm/629007469-122163487508830480-802553018428800119-n.jpg" alt="K&B Realizacja 03" loading="lazy" />
+            <img src="https://i.ibb.co/JWBF1nJm/629007469-122163487508830480-802553018428800119-n.jpg" alt="K&B Realizacja 03" loading="eager" decoding="async" fetchpriority="high" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1491,7 +1497,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">04.</div>
           <a href="#img-4" class="gallery-link" title="Powiększ zdjęcie 04">
-            <img src="https://i.ibb.co/Z1gZTZqW/632616239-122163487544830480-5576202518606412196-n.jpg" alt="K&B Realizacja 04" loading="lazy" />
+            <img src="https://i.ibb.co/Z1gZTZqW/632616239-122163487544830480-5576202518606412196-n.jpg" alt="K&B Realizacja 04" loading="lazy" decoding="async" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1500,7 +1506,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">05.</div>
           <a href="#img-5" class="gallery-link" title="Powiększ zdjęcie 05">
-            <img src="https://i.ibb.co/qMHgxgcK/628882088-122163487520830480-3636254415848231012-n.jpg" alt="K&B Realizacja 05" loading="lazy" />
+            <img src="https://i.ibb.co/qMHgxgcK/628882088-122163487520830480-3636254415848231012-n.jpg" alt="K&B Realizacja 05" loading="lazy" decoding="async" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1509,7 +1515,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">06.</div>
           <a href="#img-6" class="gallery-link" title="Powiększ zdjęcie 06">
-            <img src="https://i.ibb.co/bgJLyCzk/628731302-122163487502830480-3881475734796011709-n.jpg" alt="K&B Realizacja 06" loading="lazy" />
+            <img src="https://i.ibb.co/bgJLyCzk/628731302-122163487502830480-3881475734796011709-n.jpg" alt="K&B Realizacja 06" loading="lazy" decoding="async" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1518,7 +1524,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">07.</div>
           <a href="#img-7" class="gallery-link" title="Powiększ zdjęcie 07">
-            <img src="https://i.ibb.co/qY0yJjZV/629471173-122163487526830480-5616335133649692482-n.jpg" alt="K&B Realizacja 07" loading="lazy" />
+            <img src="https://i.ibb.co/qY0yJjZV/629471173-122163487526830480-5616335133649692482-n.jpg" alt="K&B Realizacja 07" loading="lazy" decoding="async" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1527,7 +1533,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">08.</div>
           <a href="#img-8" class="gallery-link" title="Powiększ zdjęcie 08">
-            <img src="https://i.ibb.co/5hZ7zzD6/629015949-122163487532830480-5750800683679808933-n.jpg" alt="K&B Realizacja 08" loading="lazy" />
+            <img src="https://i.ibb.co/5hZ7zzD6/629015949-122163487532830480-5750800683679808933-n.jpg" alt="K&B Realizacja 08" loading="lazy" decoding="async" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1536,7 +1542,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">09.</div>
           <a href="#img-9" class="gallery-link" title="Powiększ zdjęcie 09">
-            <img src="https://i.ibb.co/Wr25yzW/629239846-122163487538830480-2646399066497275727-n.jpg" alt="K&B Realizacja 09" loading="lazy" />
+            <img src="https://i.ibb.co/Wr25yzW/629239846-122163487538830480-2646399066497275727-n.jpg" alt="K&B Realizacja 09" loading="lazy" decoding="async" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1546,7 +1552,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">10.</div>
           <a href="#img-10" class="gallery-link" title="Powiększ zdjęcie 10">
-            <img src="https://i.ibb.co/5hfxsG32/628670155-122163487514830480-5586616016147426177-n.jpg" alt="K&B Realizacja 10" loading="lazy" />
+            <img src="https://i.ibb.co/5hfxsG32/628670155-122163487514830480-5586616016147426177-n.jpg" alt="K&B Realizacja 10" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1555,7 +1561,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">11.</div>
           <a href="#img-11" class="gallery-link" title="Powiększ zdjęcie 11">
-            <img src="https://i.ibb.co/MD9WkFkY/628543787-122163487490830480-7987826268925821731-n.jpg" alt="K&B Realizacja 11" loading="lazy" />
+            <img src="https://i.ibb.co/MD9WkFkY/628543787-122163487490830480-7987826268925821731-n.jpg" alt="K&B Realizacja 11" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1564,7 +1570,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">12.</div>
           <a href="#img-12" class="gallery-link" title="Powiększ zdjęcie 12">
-            <img src="https://i.ibb.co/vvHLqmvd/623348123-122162624420830480-6072124560049286438-n.jpg" alt="K&B Realizacja 12" loading="lazy" />
+            <img src="https://i.ibb.co/vvHLqmvd/623348123-122162624420830480-6072124560049286438-n.jpg" alt="K&B Realizacja 12" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1573,7 +1579,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">13.</div>
           <a href="#img-13" class="gallery-link" title="Powiększ zdjęcie 13">
-            <img src="https://i.ibb.co/VcnJ4dd3/622615372-122162624426830480-2601955376722881180-n.jpg" alt="K&B Realizacja 13" loading="lazy" />
+            <img src="https://i.ibb.co/VcnJ4dd3/622615372-122162624426830480-2601955376722881180-n.jpg" alt="K&B Realizacja 13" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1582,7 +1588,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">14.</div>
           <a href="#img-14" class="gallery-link" title="Powiększ zdjęcie 14">
-            <img src="https://i.ibb.co/2YvWvhW2/622345091-122162624396830480-2666579294247548674-n.jpg" alt="K&B Realizacja 14" loading="lazy" />
+            <img src="https://i.ibb.co/2YvWvhW2/622345091-122162624396830480-2666579294247548674-n.jpg" alt="K&B Realizacja 14" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1591,7 +1597,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">15.</div>
           <a href="#img-15" class="gallery-link" title="Powiększ zdjęcie 15">
-            <img src="https://i.ibb.co/HLTs2wpd/622067757-122162624414830480-6184518774780516145-n.jpg" alt="K&B Realizacja 15" loading="lazy" />
+            <img src="https://i.ibb.co/HLTs2wpd/622067757-122162624414830480-6184518774780516145-n.jpg" alt="K&B Realizacja 15" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1600,7 +1606,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">16.</div>
           <a href="#img-16" class="gallery-link" title="Powiększ zdjęcie 16">
-            <img src="https://i.ibb.co/HL6QPLWc/621532050-122162624408830480-4965158654877713437-n.jpg" alt="K&B Realizacja 16" loading="lazy" />
+            <img src="https://i.ibb.co/HL6QPLWc/621532050-122162624408830480-4965158654877713437-n.jpg" alt="K&B Realizacja 16" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1609,7 +1615,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">17.</div>
           <a href="#img-17" class="gallery-link" title="Powiększ zdjęcie 17">
-            <img src="https://i.ibb.co/2YtSjYHx/621128362-122162624402830480-6927429676642878772-n.jpg" alt="K&B Realizacja 17" loading="lazy" />
+            <img src="https://i.ibb.co/2YtSjYHx/621128362-122162624402830480-6927429676642878772-n.jpg" alt="K&B Realizacja 17" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1618,7 +1624,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">18.</div>
           <a href="#img-18" class="gallery-link" title="Powiększ zdjęcie 18">
-            <img src="https://i.ibb.co/0ppKr5rW/576686153-122148394142830480-8777977464303387799-n.jpg" alt="K&B Realizacja 18" loading="lazy" />
+            <img src="https://i.ibb.co/0ppKr5rW/576686153-122148394142830480-8777977464303387799-n.jpg" alt="K&B Realizacja 18" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1627,7 +1633,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">19.</div>
           <a href="#img-19" class="gallery-link" title="Powiększ zdjęcie 19">
-            <img src="https://i.ibb.co/5g13Spxw/576625807-122148394172830480-7287955561081708826-n.jpg" alt="K&B Realizacja 19" loading="lazy" />
+            <img src="https://i.ibb.co/5g13Spxw/576625807-122148394172830480-7287955561081708826-n.jpg" alt="K&B Realizacja 19" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1636,7 +1642,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">20.</div>
           <a href="#img-20" class="gallery-link" title="Powiększ zdjęcie 20">
-            <img src="https://i.ibb.co/QFFGpqBy/576426435-122148394208830480-5026909477048386370-n.jpg" alt="K&B Realizacja 20" loading="lazy" />
+            <img src="https://i.ibb.co/QFFGpqBy/576426435-122148394208830480-5026909477048386370-n.jpg" alt="K&B Realizacja 20" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1645,7 +1651,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">21.</div>
           <a href="#img-21" class="gallery-link" title="Powiększ zdjęcie 21">
-            <img src="https://i.ibb.co/qY9sC1MK/576135838-122148394196830480-5473489816654718306-n.jpg" alt="K&B Realizacja 21" loading="lazy" />
+            <img src="https://i.ibb.co/qY9sC1MK/576135838-122148394196830480-5473489816654718306-n.jpg" alt="K&B Realizacja 21" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1654,7 +1660,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">22.</div>
           <a href="#img-22" class="gallery-link" title="Powiększ zdjęcie 22">
-            <img src="https://i.ibb.co/fY6gzmSB/575306159-122148394202830480-5080061320340331006-n.jpg" alt="K&B Realizacja 22" loading="lazy" />
+            <img src="https://i.ibb.co/fY6gzmSB/575306159-122148394202830480-5080061320340331006-n.jpg" alt="K&B Realizacja 22" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1663,7 +1669,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">23.</div>
           <a href="#img-23" class="gallery-link" title="Powiększ zdjęcie 23">
-            <img src="https://i.ibb.co/jv2YzRq5/574516358-122148394160830480-5034614619717765103-n.jpg" alt="K&B Realizacja 23" loading="lazy" />
+            <img src="https://i.ibb.co/jv2YzRq5/574516358-122148394160830480-5034614619717765103-n.jpg" alt="K&B Realizacja 23" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1672,7 +1678,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">24.</div>
           <a href="#img-24" class="gallery-link" title="Powiększ zdjęcie 24">
-            <img src="https://i.ibb.co/jZV7SxJ7/574246026-122148394190830480-3694605928811802319-n.jpg" alt="K&B Realizacja 24" loading="lazy" />
+            <img src="https://i.ibb.co/jZV7SxJ7/574246026-122148394190830480-3694605928811802319-n.jpg" alt="K&B Realizacja 24" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1681,7 +1687,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">25.</div>
           <a href="#img-25" class="gallery-link" title="Powiększ zdjęcie 25">
-            <img src="https://i.ibb.co/Xr8pB34q/574103859-122148394184830480-4968537552554761404-n.jpg" alt="K&B Realizacja 25" loading="lazy" />
+            <img src="https://i.ibb.co/Xr8pB34q/574103859-122148394184830480-4968537552554761404-n.jpg" alt="K&B Realizacja 25" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1690,7 +1696,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">26.</div>
           <a href="#img-26" class="gallery-link" title="Powiększ zdjęcie 26">
-            <img src="https://i.ibb.co/zh1R7GR7/573673322-122148394154830480-4581297120786524317-n.jpg" alt="K&B Realizacja 26" loading="lazy" />
+            <img src="https://i.ibb.co/zh1R7GR7/573673322-122148394154830480-4581297120786524317-n.jpg" alt="K&B Realizacja 26" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -1699,7 +1705,7 @@
           <span class="bf-tr"></span><span class="bf-bl"></span>
           <div class="corner-tag">27.</div>
           <a href="#img-27" class="gallery-link" title="Powiększ zdjęcie 27">
-            <img src="https://i.ibb.co/v428f5nk/572978931-122148394166830480-6074128537446540306-n.jpg" alt="K&B Realizacja 27" loading="lazy" />
+            <img src="https://i.ibb.co/v428f5nk/572978931-122148394166830480-6074128537446540306-n.jpg" alt="K&B Realizacja 27" loading="lazy" decoding="async" fetchpriority="low" />
             <div class="zoom-overlay">🔍 POWIĘKSZ</div>
           </a>
         </div>
@@ -2120,7 +2126,6 @@
   <footer>
     <div class="container footer-content">
       <div class="footer-brand">
-        <img src="https://i.ibb.co/R4dgc0YM/576452299-122148394136830480-8016820208270532260-n.jpg" alt="K&B" style="width:28px; height:28px; border-radius:2px;" />
         <span class="footer-brand-title">K&B Meble Na Wymiar</span>
       </div>
 
@@ -2146,6 +2151,72 @@
       </div>
     </div>
   </footer>
+
+  <!-- IMAGE SPEED & PRELOAD OPTIMIZER SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set lazy & async decoding on all lightbox modal images
+      const modalImgs = document.querySelectorAll('.lightbox-modal img');
+      modalImgs.forEach(img => {
+        if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+        img.setAttribute('decoding', 'async');
+        img.setAttribute('fetchpriority', 'low');
+      });
+
+      // Preload modal image on gallery item hover/touch
+      const galleryLinks = document.querySelectorAll('.gallery-link');
+      galleryLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#img-')) {
+          const prepare = () => {
+            const targetModal = document.querySelector(href);
+            if (targetModal) {
+              const modalImg = targetModal.querySelector('img');
+              if (modalImg) {
+                modalImg.removeAttribute('loading');
+                modalImg.setAttribute('fetchpriority', 'high');
+              }
+            }
+          };
+          link.addEventListener('mouseenter', prepare, { passive: true, once: true });
+          link.addEventListener('touchstart', prepare, { passive: true, once: true });
+        }
+      });
+
+      // On hash change (opening a modal), load current + adjacent images immediately
+      const handleHashChange = () => {
+        const hash = window.location.hash;
+        if (hash && hash.startsWith('#img-')) {
+          const currentModal = document.querySelector(hash);
+          if (currentModal) {
+            const img = currentModal.querySelector('img');
+            if (img) {
+              img.removeAttribute('loading');
+              img.setAttribute('fetchpriority', 'high');
+            }
+            // Preload next and prev images
+            const prevLink = currentModal.querySelector('.lightbox-prev');
+            const nextLink = currentModal.querySelector('.lightbox-next');
+            if (prevLink) {
+              const prevModal = document.querySelector(prevLink.getAttribute('href'));
+              if (prevModal && prevModal.querySelector('img')) {
+                prevModal.querySelector('img').removeAttribute('loading');
+              }
+            }
+            if (nextLink) {
+              const nextModal = document.querySelector(nextLink.getAttribute('href'));
+              if (nextModal && nextModal.querySelector('img')) {
+                nextModal.querySelector('img').removeAttribute('loading');
+              }
+            }
+          }
+        }
+      };
+
+      window.addEventListener('hashchange', handleHashChange);
+      if (window.location.hash) handleHashChange();
+    });
+  </script>
 
 </body>
 </html>
