@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K&B Meble Na Wymiar – Precyzyjna Stolarka · Warmia</title>
+  <meta name="description" content="K&B Meble Na Wymiar — meble na wymiar w Jezioranach, Lidzbarku Warmińskim, Olsztynie i całej Warmii. Precyzja i jakość. Tel: 510 864 253" />
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/R4dgc0YM/576452299-122148394136830480-8016820208270532260-n.jpg" />
+  
+  <!-- Google Fonts: Fraunces, Jost, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Reset & CSS Variables */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-cream: #F8EFE8;
+      --wood-dark: #2E1D12;
+      --wood-brown: #5E3A24;
+      --wood-mid: #7C5438;
+      --wood-light: #9C7454;
+      --wood-accent: #C89468;
+      --text-dark: #2A1E14;
+      --text-mid: #5A4636;
+      --text-muted: #8A7868;
+      --border-color: #E4D6C6;
+      --blueprint-line: rgba(94, 58, 36, 0.18);
+      --blueprint-line-white: rgba(255, 255, 255, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      color: var(--text-mid);
+      background-color: var(--bg-white);
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography Defaults */
+    h1, h2, h3, .font-fraunces {
+      font-family: 'Fraunces', serif;
+      color: var(--text-dark);
+    }
+
+    .font-mono {
+      font-family: 'Space Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Spatial Rules & Containers */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 92px 0;
+      position: relative;
+    }
+
+    .section-label {
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--wood-mid);
+      text-align: center;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+
+    /* Decorative Drafting-Paper Systems */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(rgba(94, 58, 36, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(94, 58, 36, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .blueprint-grid-dark {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Blueprint Frames (Corner Brackets) */
+    .blueprint-frame {
+      position: relative;
+    }
+    .blueprint-frame::before, .blueprint-frame::after,
+    .blueprint-frame .bf-tr, .blueprint-frame .bf-bl {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--wood-brown);
+      pointer-events: none;
+      z-index: 2;
+      transition: border-color 0.3s ease;
+    }
+    .blueprint-frame::before { top: -6px; left: -6px; border-right: none; border-bottom: none; }
+    .blueprint-frame::after { bottom: -6px; right: -6px; border-left: none; border-top: none; }
+    .blueprint-frame .bf-tr { top: -6px; right: -6px; border-left: none; border-bottom: none; }
+    .blueprint-frame .bf-bl { bottom: -6px; left: -6px; border-right: none; border-top: none; }
+
+    /* Light variant of Blueprint Frame for dark panels */
+    .blueprint-frame-light::before, .blueprint-frame-light::after,
+    .blueprint-frame-light .bf-tr, .blueprint-frame-light .bf-bl {
+      border-color: var(--wood-accent);
+    }
+
+    /* Dimension-Line Divider */
+    .dim-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px auto 28px auto;
+      width: 100%;
+      max-width: 320px;
+    }
+    .dim-tick {
+      width: 1px;
+      height: 12px;
+      background: var(--wood-mid);
+    }
+    .dim-shaft {
+      flex: 1;
+      height: 1px;
+      background: var(--wood-mid);
+    }
+    .dim-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--wood-mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Dimension line light variant */
+    .dim-line-light .dim-tick { background: var(--wood-accent); }
+    .dim-line-light .dim-shaft { background: rgba(200, 148, 104, 0.4); }
+    .dim-line-light .dim-label { color: var(--wood-accent); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 2px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-wood {
+      background-color: var(--wood-brown);
+      color: var(--bg-white);
+      border: 1px solid var(--wood-brown);
+    }
+    .btn-wood:hover {
+      background-color: var(--wood-mid);
+      border-color: var(--wood-mid);
+      box-shadow: 0 4px 15px rgba(94, 58, 36, 0.25);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--bg-white);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    .btn-outline-dark {
+      background-color: transparent;
+      color: var(--wood-brown);
+      border: 1px solid var(--wood-brown);
+    }
+    .btn-outline-dark:hover {
+      background-color: var(--wood-brown);
+      color: var(--bg-white);
+    }
+
+    /* --------------------------------------------------
+       TOP BAR
+    -------------------------------------------------- */
+    .top-bar {
+      background-color: var(--wood-dark);
+      color: var(--bg-cream);
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(228, 214, 198, 0.1);
+    }
+    .top-bar a {
+      color: var(--bg-cream);
+      transition: color 0.2s ease;
+    }
+    .top-bar a:hover {
+      color: var(--wood-accent);
+    }
+
+    /* --------------------------------------------------
+       STICKY NAVIGATION
+    -------------------------------------------------- */
+    .nav-toggle {
+      display: none;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 2px;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--wood-brown);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--text-mid);
+    }
+
+    .nav-links a:not(.btn-quote) {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:not(.btn-quote)::before {
+      content: '│';
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--wood-mid);
+      opacity: 0;
+      margin-right: 4px;
+      transform: translateX(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:not(.btn-quote):hover {
+      color: var(--wood-brown);
+    }
+
+    .nav-links a:not(.btn-quote):hover::before {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .btn-quote {
+      border: 1px solid var(--wood-brown);
+      padding: 8px 16px;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--wood-brown);
+      transition: all 0.2s ease;
+    }
+
+    .btn-quote:hover {
+      background-color: var(--wood-brown);
+      color: var(--bg-white);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--wood-brown);
+      transition: all 0.3s ease;
+    }
+
+    /* --------------------------------------------------
+       HERO SECTION
+    -------------------------------------------------- */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 108px);
+      display: flex;
+      align-items: flex-end;
+      background-image: url('https://i.ibb.co/P3Jyv2Y/629281341-122163487550830480-2203637219133305614-n.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 0 80px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(46,29,18,0.4) 0%, rgba(46,29,18,0.7) 55%, rgba(46,29,18,0.97) 100%);
+      z-index: 1;
+    }
+
+    .hero-grid-layer {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 680px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: #FFFFFF;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      margin-bottom: 16px;
+      background: rgba(46, 29, 18, 0.4);
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 600;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .hero-title-sub {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--wood-accent);
+      display: block;
+      font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+      margin-top: 4px;
+    }
+
+    .hero-body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 520px;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-chip {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* --------------------------------------------------
+       O NAS (ABOUT) SECTION
+    -------------------------------------------------- */
+    .about-section {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-left .section-label,
+    .about-left .section-title {
+      text-align: left;
+    }
+
+    .about-left .dim-line {
+      margin-left: 0;
+    }
+
+    .about-body p {
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .features-list {
+      margin-top: 28px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .feature-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--wood-mid);
+      font-weight: 700;
+      min-width: 24px;
+    }
+
+    .about-contact-card {
+      background-color: var(--wood-dark);
+      color: #FFFFFF;
+      padding: 40px 36px;
+      border-radius: 2px;
+      box-shadow: 0 12px 30px rgba(46, 29, 18, 0.15);
+    }
+
+    .about-card-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--wood-accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .about-card-phone {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      display: block;
+      margin-bottom: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .about-card-phone:hover {
+      color: var(--wood-accent);
+    }
+
+    .about-card-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 24px;
+      transition: color 0.2s ease;
+    }
+
+    .about-card-wa:hover {
+      color: #FFFFFF;
+    }
+
+    .about-card-loc {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      display: block;
+    }
+
+    /* --------------------------------------------------
+       OBSZAR DZIAŁANIA (SERVICE AREA)
+    -------------------------------------------------- */
+    .obszar-section {
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .locations-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 40px 0 28px 0;
+    }
+
+    .location-chip {
+      background-color: var(--bg-white);
+      border: 1px solid var(--wood-mid);
+      color: var(--wood-brown);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.88rem;
+      padding: 12px 24px;
+      border-radius: 2px;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .location-chip:hover {
+      background-color: var(--wood-brown);
+      color: var(--bg-white);
+      transform: translateY(-2px);
+    }
+
+    .location-chip.highlight {
+      border-width: 2px;
+      font-weight: 700;
+      background-color: var(--wood-brown);
+      color: var(--bg-white);
+    }
+
+    .obszar-note {
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* --------------------------------------------------
+       GODZINY OTWARCIA (HOURS)
+    -------------------------------------------------- */
+    .godziny-section {
+      background-color: var(--wood-dark);
+      color: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hours-card {
+      max-width: 520px;
+      margin: 40px auto 0 auto;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(228, 214, 198, 0.15);
+      border-radius: 2px;
+      overflow: hidden;
+      padding: 36px 32px;
+    }
+
+    .hours-header {
+      background-color: var(--wood-brown);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 12px;
+      margin: -36px -32px 28px -32px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.95rem;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    .hours-day {
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hours-time {
+      font-family: 'Space Mono', monospace;
+      color: var(--wood-accent);
+    }
+
+    .hours-closed {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* --------------------------------------------------
+       REALIZACJE (GALLERY) SECTION
+    -------------------------------------------------- */
+    .realizacje-section {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .gallery-toggle {
+      display: none;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--wood-dark);
+      border: 1px solid var(--border-color);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(46, 29, 18, 0.12);
+      border-color: var(--wood-brown);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item .corner-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(46, 29, 18, 0.88);
+      color: var(--wood-accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 2px;
+      border: 1px solid rgba(200, 148, 104, 0.3);
+      z-index: 3;
+    }
+
+    /* Gallery Link & Zoom Overlay */
+    .gallery-item a.gallery-link {
+      display: block;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: zoom-in;
+    }
+
+    .gallery-item .zoom-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(46, 29, 18, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: var(--wood-accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .gallery-item:hover .zoom-overlay {
+      opacity: 1;
+    }
+
+    /* Lightbox Modal System (Pure CSS :target) */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(22, 12, 6, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      padding: 24px;
+    }
+
+    .lightbox-modal:target {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+      cursor: zoom-out;
+    }
+
+    .lightbox-box {
+      position: relative;
+      z-index: 2;
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--wood-dark);
+      border: 1px solid var(--wood-light);
+      padding: 20px 24px 16px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      border-radius: 2px;
+    }
+
+    .lightbox-box img {
+      max-width: 82vw;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 2px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      width: 38px;
+      height: 38px;
+      background: var(--wood-brown);
+      color: #FFFFFF;
+      border: 1px solid var(--wood-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      line-height: 1;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .lightbox-close:hover {
+      background: var(--wood-accent);
+      color: var(--wood-dark);
+      transform: scale(1.1);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: rgba(46, 29, 18, 0.88);
+      color: var(--wood-accent);
+      border: 1px solid var(--wood-accent);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      line-height: 1;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      z-index: 10;
+      user-select: none;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--wood-brown);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .lightbox-prev {
+      left: -22px;
+    }
+
+    .lightbox-next {
+      right: -22px;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--wood-accent);
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* CSS Checkbox Toggle for Extra Gallery Items */
+    .gallery-extra {
+      display: none;
+    }
+
+    .gallery-toggle:checked ~ .gallery-grid .gallery-extra {
+      display: block;
+    }
+
+    .gallery-controls {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .btn-gallery {
+      display: inline-block;
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border: 1px solid var(--wood-mid);
+      color: var(--wood-brown);
+      border-radius: 2px;
+      cursor: pointer;
+      background: var(--bg-white);
+      transition: all 0.25s ease;
+    }
+
+    .btn-gallery:hover {
+      background: var(--wood-brown);
+      color: var(--bg-white);
+      box-shadow: 0 4px 15px rgba(94, 58, 36, 0.2);
+    }
+
+    .gallery-toggle:checked ~ .gallery-controls .btn-expand {
+      display: none;
+    }
+
+    .gallery-toggle:not(:checked) ~ .gallery-controls .btn-collapse {
+      display: none;
+    }
+
+    /* --------------------------------------------------
+       OPINIE (REVIEWS) SECTION
+    -------------------------------------------------- */
+    .opinie-section {
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .review-card {
+      max-width: 680px;
+      margin: 40px auto 0 auto;
+      background-color: var(--bg-white);
+      padding: 48px 40px;
+      border-radius: 2px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      position: relative;
+    }
+
+    .review-quote-mark {
+      font-family: 'Fraunces', serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(94, 58, 36, 0.12);
+      margin-bottom: -30px;
+      display: block;
+    }
+
+    .review-quote {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .review-stars {
+      color: #D48B38;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .review-author {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--wood-brown);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .review-fb-link {
+      display: inline-block;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--wood-mid);
+      text-decoration: underline;
+      transition: color 0.2s ease;
+    }
+
+    .review-fb-link:hover {
+      color: var(--wood-brown);
+    }
+
+    /* --------------------------------------------------
+       KONTAKT SECTION
+    -------------------------------------------------- */
+    .kontakt-section {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .kontakt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 680px;
+      margin: 40px auto 0 auto;
+      gap: 24px;
+    }
+
+    .kontakt-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+      border-radius: 2px;
+      text-align: center;
+    }
+
+    .kontakt-item {
+      margin-bottom: 24px;
+    }
+
+    .kontakt-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .kontakt-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .kontakt-val {
+      font-family: 'Fraunces', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--wood-brown);
+      display: block;
+      transition: color 0.2s ease;
+    }
+
+    .kontakt-val:hover {
+      color: var(--wood-mid);
+    }
+
+    .kontakt-sublink {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .kontakt-sublink:hover {
+      color: var(--wood-brown);
+    }
+
+    /* --------------------------------------------------
+       FOOTER
+    -------------------------------------------------- */
+    footer {
+      background-color: var(--wood-dark);
+      color: rgba(255, 255, 255, 0.7);
+      border-top: 2px solid var(--wood-light);
+      padding: 60px 0 32px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-content {
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .footer-area-list {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--wood-accent);
+      margin: 16px 0 24px 0;
+      line-height: 1.8;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 24px;
+    }
+
+    /* --------------------------------------------------
+       RESPONSIVE BREAKPOINTS
+    -------------------------------------------------- */
+    @media (max-width: 900px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #FFFFFF;
+        border-bottom: 1px solid var(--border-color);
+        display: none;
+        flex-direction: column;
+        padding: 24px;
+        gap: 18px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      }
+
+      .nav-toggle:checked ~ .navbar .nav-links {
+        display: flex;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      section {
+        padding: 64px 0;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 60px;
+      }
+
+      .kontakt-val {
+        font-size: 1.75rem;
+      }
+
+      .review-card {
+        padding: 32px 20px;
+      }
+
+      .lightbox-nav {
+        width: 36px;
+        height: 36px;
+        font-size: 1.4rem;
+      }
+      .lightbox-prev { left: 8px; }
+      .lightbox-next { right: 8px; }
+      .lightbox-close { top: -12px; right: -12px; width: 32px; height: 32px; font-size: 1.2rem; }
+      .lightbox-box { padding: 12px; }
+      .lightbox-box img { max-height: 65vh; max-width: 86vw; }
+    }
+  </style>
+</head>
+<body class="blueprint-grid">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="tel:510864253">📞 510 864 253</a> &nbsp;·&nbsp;
+    <a href="https://wa.me/48510864253" target="_blank" rel="noopener">💬 WhatsApp</a> &nbsp;·&nbsp;
+    <span>Jeziorany · Lidzbark Warmiński · Olsztyn i okolice</span>
+  </div>
+
+  <!-- NAVIGATION -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand">
+        <img src="https://i.ibb.co/R4dgc0YM/576452299-122148394136830480-8016820208270532260-n.jpg" alt="K&B Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">K&B</span>
+          <span class="brand-sub">MEBLE NA WYMIAR</span>
+        </div>
+      </a>
+
+      <label for="nav-toggle" class="hamburger" aria-label="Otwórz menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav-links">
+        <a href="#o-nas">O Nas</a>
+        <a href="#realizacje">Realizacje</a>
+        <a href="#obszar">Obszar</a>
+        <a href="#godziny">Godziny</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#kontakt" class="btn-quote">ZAPYTAJ O WYCENĘ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-grid-layer"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tag">WARMIA · MEBLE · NA WYMIAR</div>
+        
+        <div class="dim-line dim-line-light" style="margin-left: 0;">
+          <span class="dim-tick"></span>
+          <span class="dim-shaft"></span>
+          <span class="dim-label">na wymiar</span>
+          <span class="dim-shaft"></span>
+          <span class="dim-tick"></span>
+        </div>
+
+        <h1 class="hero-title">
+          K&B
+          <span class="hero-title-sub">Meble Na Wymiar</span>
+        </h1>
+
+        <p class="hero-body">
+          Precyzja stolarki i piękno drewna — meble projektowane i wykonywane dokładnie pod Twoją przestrzeń.
+        </p>
+
+        <div class="hero-chips">
+          <span class="hero-chip">◻ SZAFY</span>
+          <span class="hero-chip">◻ KUCHNIE</span>
+          <span class="hero-chip">◻ GARDEROBY</span>
+          <span class="hero-chip">◻ ZABUDOWY</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="tel:510864253" class="btn btn-wood">ZADZWOŃ: 510 864 253</a>
+          <a href="#realizacje" class="btn btn-outline">ZOBACZ REALIZACJE</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O NAS SECTION -->
+  <section id="o-nas" class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left">
+          <span class="section-label">O PRACOWNI</span>
+          
+          <div class="dim-line">
+            <span class="dim-tick"></span>
+            <span class="dim-shaft"></span>
+            <span class="dim-label">na wymiar</span>
+            <span class="dim-shaft"></span>
+            <span class="dim-tick"></span>
+          </div>
+
+          <h2 class="section-title">Meble mierzone dokładnie tak jak Twoja przestrzeń.</h2>
+
+          <div class="about-body">
+            <p>
+              K&B Meble Na Wymiar to pracownia stolarska tworząca meble szyte na miarę — dosłownie. Każdy projekt zaczyna się od dokładnego pomiaru i kończy na milimetrowej precyzji wykonania.
+            </p>
+            <p>
+              Działamy na terenie Warmii — od Jezioran przez Lidzbark Warmiński, Bartoszyce, Olsztyn, Biskupiec, Barczewo aż po Bisztynek.
+            </p>
+          </div>
+
+          <div class="features-list">
+            <div class="feature-item">
+              <span class="feature-num">01</span>
+              <span><strong>Precyzyjny pomiar</strong> · dopasowanie co do milimetra</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-num">02</span>
+              <span><strong>Projekt indywidualny</strong> · meble szyte na miarę Twojej przestrzeni</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-num">03</span>
+              <span><strong>Solidne materiały</strong> · trwałość na lata</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-num">04</span>
+              <span><strong>Montaż na miejscu</strong> · profesjonalny serwis od pomiaru po instalację</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <div class="about-contact-card blueprint-frame blueprint-frame-light">
+            <span class="bf-tr"></span>
+            <span class="bf-bl"></span>
+            
+            <span class="about-card-tag">KONTAKT</span>
+            <a href="tel:510864253" class="about-card-phone">510 864 253</a>
+            
+            <a href="https://wa.me/48510864253" target="_blank" rel="noopener" class="about-card-wa">
+              💬 Napisz na WhatsApp
+            </a>
+
+            <div class="dim-line dim-line-light">
+              <span class="dim-tick"></span>
+              <span class="dim-shaft"></span>
+              <span class="dim-label">na wymiar</span>
+              <span class="dim-shaft"></span>
+              <span class="dim-tick"></span>
+            </div>
+
+            <span class="about-card-loc">Jeziorany i cała Warmia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBSZAR DZIAŁANIA SECTION -->
+  <section id="obszar" class="obszar-section">
+    <div class="container">
+      <span class="section-label">OBSZAR DZIAŁANIA</span>
+      
+      <div class="dim-line">
+        <span class="dim-tick"></span>
+        <span class="dim-shaft"></span>
+        <span class="dim-label">na wymiar</span>
+        <span class="dim-shaft"></span>
+        <span class="dim-tick"></span>
+      </div>
+
+      <h2 class="section-title">Docieramy w całą Warmię</h2>
+
+      <div class="locations-grid">
+        <div class="location-chip highlight">Jeziorany (Siedziba)</div>
+        <div class="location-chip">Lidzbark Warmiński</div>
+        <div class="location-chip">Bartoszyce</div>
+        <div class="location-chip">Olsztyn</div>
+        <div class="location-chip">Biskupiec</div>
+        <div class="location-chip">Barczewo</div>
+        <div class="location-chip">Bisztynek</div>
+      </div>
+
+      <p class="obszar-note">
+        Nie widzisz swojej miejscowości? Zadzwoń — dojedziemy z wyceną.
+      </p>
+    </div>
+  </section>
+
+  <!-- GODZINY SECTION -->
+  <section id="godziny" class="godziny-section blueprint-grid-dark">
+    <div class="container">
+      <span class="section-label" style="color: var(--wood-accent);">GODZINY OTWARCIA</span>
+      
+      <div class="dim-line dim-line-light">
+        <span class="dim-tick"></span>
+        <span class="dim-shaft"></span>
+        <span class="dim-label">na wymiar</span>
+        <span class="dim-shaft"></span>
+        <span class="dim-tick"></span>
+      </div>
+
+      <h2 class="section-title" style="color: #FFFFFF;">Kiedy jesteśmy dostępni</h2>
+
+      <div class="hours-card blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span>
+        <span class="bf-bl"></span>
+
+        <div class="hours-header">GODZINY PRACY</div>
+
+        <div class="hours-row">
+          <span class="hours-day">Poniedziałek</span>
+          <span class="hours-time">07:00–18:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Wtorek</span>
+          <span class="hours-time">07:00–18:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Środa</span>
+          <span class="hours-time">07:00–18:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Czwartek</span>
+          <span class="hours-time">07:00–18:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Piątek</span>
+          <span class="hours-time">07:00–18:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Sobota</span>
+          <span class="hours-time">09:00–15:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Niedziela</span>
+          <span class="hours-time hours-closed">ZAMKNIĘTE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REALIZACJE (GALLERY) SECTION -->
+  <section id="realizacje" class="realizacje-section">
+    <div class="container">
+      <span class="section-label">NASZE REALIZACJE</span>
+      
+      <div class="dim-line">
+        <span class="dim-tick"></span>
+        <span class="dim-shaft"></span>
+        <span class="dim-label">na wymiar</span>
+        <span class="dim-shaft"></span>
+        <span class="dim-tick"></span>
+      </div>
+
+      <h2 class="section-title">Katalog wykonanych projektów</h2>
+
+      <!-- CSS-only Toggle Checkbox -->
+      <input type="checkbox" id="gallery-toggle" class="gallery-toggle" />
+
+      <div class="gallery-grid">
+        <!-- Visible Items (1-9) -->
+        <div class="gallery-item blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">01.</div>
+          <a href="#img-1" class="gallery-link" title="Powiększ zdjęcie 01">
+            <img src="https://i.ibb.co/bM3Gwrbs/632675975-122163487562830480-141209355745124068-n.jpg" alt="K&B Realizacja 01" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">02.</div>
+          <a href="#img-2" class="gallery-link" title="Powiększ zdjęcie 02">
+            <img src="https://i.ibb.co/9krFLLKH/628741366-122163487496830480-8774026852922712530-n.jpg" alt="K&B Realizacja 02" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">03.</div>
+          <a href="#img-3" class="gallery-link" title="Powiększ zdjęcie 03">
+            <img src="https://i.ibb.co/JWBF1nJm/629007469-122163487508830480-802553018428800119-n.jpg" alt="K&B Realizacja 03" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">04.</div>
+          <a href="#img-4" class="gallery-link" title="Powiększ zdjęcie 04">
+            <img src="https://i.ibb.co/Z1gZTZqW/632616239-122163487544830480-5576202518606412196-n.jpg" alt="K&B Realizacja 04" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">05.</div>
+          <a href="#img-5" class="gallery-link" title="Powiększ zdjęcie 05">
+            <img src="https://i.ibb.co/qMHgxgcK/628882088-122163487520830480-3636254415848231012-n.jpg" alt="K&B Realizacja 05" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">06.</div>
+          <a href="#img-6" class="gallery-link" title="Powiększ zdjęcie 06">
+            <img src="https://i.ibb.co/bgJLyCzk/628731302-122163487502830480-3881475734796011709-n.jpg" alt="K&B Realizacja 06" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">07.</div>
+          <a href="#img-7" class="gallery-link" title="Powiększ zdjęcie 07">
+            <img src="https://i.ibb.co/qY0yJjZV/629471173-122163487526830480-5616335133649692482-n.jpg" alt="K&B Realizacja 07" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">08.</div>
+          <a href="#img-8" class="gallery-link" title="Powiększ zdjęcie 08">
+            <img src="https://i.ibb.co/5hZ7zzD6/629015949-122163487532830480-5750800683679808933-n.jpg" alt="K&B Realizacja 08" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">09.</div>
+          <a href="#img-9" class="gallery-link" title="Powiększ zdjęcie 09">
+            <img src="https://i.ibb.co/Wr25yzW/629239846-122163487538830480-2646399066497275727-n.jpg" alt="K&B Realizacja 09" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <!-- Hidden Items (10-27) -->
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">10.</div>
+          <a href="#img-10" class="gallery-link" title="Powiększ zdjęcie 10">
+            <img src="https://i.ibb.co/5hfxsG32/628670155-122163487514830480-5586616016147426177-n.jpg" alt="K&B Realizacja 10" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">11.</div>
+          <a href="#img-11" class="gallery-link" title="Powiększ zdjęcie 11">
+            <img src="https://i.ibb.co/MD9WkFkY/628543787-122163487490830480-7987826268925821731-n.jpg" alt="K&B Realizacja 11" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">12.</div>
+          <a href="#img-12" class="gallery-link" title="Powiększ zdjęcie 12">
+            <img src="https://i.ibb.co/vvHLqmvd/623348123-122162624420830480-6072124560049286438-n.jpg" alt="K&B Realizacja 12" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">13.</div>
+          <a href="#img-13" class="gallery-link" title="Powiększ zdjęcie 13">
+            <img src="https://i.ibb.co/VcnJ4dd3/622615372-122162624426830480-2601955376722881180-n.jpg" alt="K&B Realizacja 13" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">14.</div>
+          <a href="#img-14" class="gallery-link" title="Powiększ zdjęcie 14">
+            <img src="https://i.ibb.co/2YvWvhW2/622345091-122162624396830480-2666579294247548674-n.jpg" alt="K&B Realizacja 14" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">15.</div>
+          <a href="#img-15" class="gallery-link" title="Powiększ zdjęcie 15">
+            <img src="https://i.ibb.co/HLTs2wpd/622067757-122162624414830480-6184518774780516145-n.jpg" alt="K&B Realizacja 15" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">16.</div>
+          <a href="#img-16" class="gallery-link" title="Powiększ zdjęcie 16">
+            <img src="https://i.ibb.co/HL6QPLWc/621532050-122162624408830480-4965158654877713437-n.jpg" alt="K&B Realizacja 16" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">17.</div>
+          <a href="#img-17" class="gallery-link" title="Powiększ zdjęcie 17">
+            <img src="https://i.ibb.co/2YtSjYHx/621128362-122162624402830480-6927429676642878772-n.jpg" alt="K&B Realizacja 17" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">18.</div>
+          <a href="#img-18" class="gallery-link" title="Powiększ zdjęcie 18">
+            <img src="https://i.ibb.co/0ppKr5rW/576686153-122148394142830480-8777977464303387799-n.jpg" alt="K&B Realizacja 18" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">19.</div>
+          <a href="#img-19" class="gallery-link" title="Powiększ zdjęcie 19">
+            <img src="https://i.ibb.co/5g13Spxw/576625807-122148394172830480-7287955561081708826-n.jpg" alt="K&B Realizacja 19" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">20.</div>
+          <a href="#img-20" class="gallery-link" title="Powiększ zdjęcie 20">
+            <img src="https://i.ibb.co/QFFGpqBy/576426435-122148394208830480-5026909477048386370-n.jpg" alt="K&B Realizacja 20" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">21.</div>
+          <a href="#img-21" class="gallery-link" title="Powiększ zdjęcie 21">
+            <img src="https://i.ibb.co/qY9sC1MK/576135838-122148394196830480-5473489816654718306-n.jpg" alt="K&B Realizacja 21" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">22.</div>
+          <a href="#img-22" class="gallery-link" title="Powiększ zdjęcie 22">
+            <img src="https://i.ibb.co/fY6gzmSB/575306159-122148394202830480-5080061320340331006-n.jpg" alt="K&B Realizacja 22" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">23.</div>
+          <a href="#img-23" class="gallery-link" title="Powiększ zdjęcie 23">
+            <img src="https://i.ibb.co/jv2YzRq5/574516358-122148394160830480-5034614619717765103-n.jpg" alt="K&B Realizacja 23" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">24.</div>
+          <a href="#img-24" class="gallery-link" title="Powiększ zdjęcie 24">
+            <img src="https://i.ibb.co/jZV7SxJ7/574246026-122148394190830480-3694605928811802319-n.jpg" alt="K&B Realizacja 24" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">25.</div>
+          <a href="#img-25" class="gallery-link" title="Powiększ zdjęcie 25">
+            <img src="https://i.ibb.co/Xr8pB34q/574103859-122148394184830480-4968537552554761404-n.jpg" alt="K&B Realizacja 25" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">26.</div>
+          <a href="#img-26" class="gallery-link" title="Powiększ zdjęcie 26">
+            <img src="https://i.ibb.co/zh1R7GR7/573673322-122148394154830480-4581297120786524317-n.jpg" alt="K&B Realizacja 26" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+
+        <div class="gallery-item blueprint-frame gallery-extra">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+          <div class="corner-tag">27.</div>
+          <a href="#img-27" class="gallery-link" title="Powiększ zdjęcie 27">
+            <img src="https://i.ibb.co/v428f5nk/572978931-122148394166830480-6074128537446540306-n.jpg" alt="K&B Realizacja 27" loading="lazy" />
+            <div class="zoom-overlay">🔍 POWIĘKSZ</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="gallery-controls">
+        <label for="gallery-toggle" class="btn-gallery btn-expand">POKAŻ WSZYSTKIE (27) ↓</label>
+        <label for="gallery-toggle" class="btn-gallery btn-collapse">ZWIŃ ↑</label>
+      </div>
+    </div>
+
+    <!-- Lightbox Modals (1-27) -->
+    <div id="img-1" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-27" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/bM3Gwrbs/632675975-122163487562830480-141209355745124068-n.jpg" alt="K&B Realizacja 01" />
+        <a href="#img-2" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">01 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-2" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-1" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/9krFLLKH/628741366-122163487496830480-8774026852922712530-n.jpg" alt="K&B Realizacja 02" />
+        <a href="#img-3" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">02 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-3" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-2" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/JWBF1nJm/629007469-122163487508830480-802553018428800119-n.jpg" alt="K&B Realizacja 03" />
+        <a href="#img-4" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">03 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-4" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-3" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/Z1gZTZqW/632616239-122163487544830480-5576202518606412196-n.jpg" alt="K&B Realizacja 04" />
+        <a href="#img-5" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">04 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-5" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-4" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/qMHgxgcK/628882088-122163487520830480-3636254415848231012-n.jpg" alt="K&B Realizacja 05" />
+        <a href="#img-6" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">05 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-6" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-5" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/bgJLyCzk/628731302-122163487502830480-3881475734796011709-n.jpg" alt="K&B Realizacja 06" />
+        <a href="#img-7" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">06 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-7" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-6" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/qY0yJjZV/629471173-122163487526830480-5616335133649692482-n.jpg" alt="K&B Realizacja 07" />
+        <a href="#img-8" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">07 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-8" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-7" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/5hZ7zzD6/629015949-122163487532830480-5750800683679808933-n.jpg" alt="K&B Realizacja 08" />
+        <a href="#img-9" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">08 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-9" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-8" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/Wr25yzW/629239846-122163487538830480-2646399066497275727-n.jpg" alt="K&B Realizacja 09" />
+        <a href="#img-10" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">09 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-10" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-9" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/5hfxsG32/628670155-122163487514830480-5586616016147426177-n.jpg" alt="K&B Realizacja 10" />
+        <a href="#img-11" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">10 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-11" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-10" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/MD9WkFkY/628543787-122163487490830480-7987826268925821731-n.jpg" alt="K&B Realizacja 11" />
+        <a href="#img-12" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">11 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-12" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-11" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/vvHLqmvd/623348123-122162624420830480-6072124560049286438-n.jpg" alt="K&B Realizacja 12" />
+        <a href="#img-13" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">12 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-13" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-12" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/VcnJ4dd3/622615372-122162624426830480-2601955376722881180-n.jpg" alt="K&B Realizacja 13" />
+        <a href="#img-14" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">13 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-14" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-13" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/2YvWvhW2/622345091-122162624396830480-2666579294247548674-n.jpg" alt="K&B Realizacja 14" />
+        <a href="#img-15" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">14 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-15" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-14" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/HLTs2wpd/622067757-122162624414830480-6184518774780516145-n.jpg" alt="K&B Realizacja 15" />
+        <a href="#img-16" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">15 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-16" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-15" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/HL6QPLWc/621532050-122162624408830480-4965158654877713437-n.jpg" alt="K&B Realizacja 16" />
+        <a href="#img-17" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">16 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-17" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-16" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/2YtSjYHx/621128362-122162624402830480-6927429676642878772-n.jpg" alt="K&B Realizacja 17" />
+        <a href="#img-18" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">17 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-18" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-17" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/0ppKr5rW/576686153-122148394142830480-8777977464303387799-n.jpg" alt="K&B Realizacja 18" />
+        <a href="#img-19" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">18 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-19" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-18" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/5g13Spxw/576625807-122148394172830480-7287955561081708826-n.jpg" alt="K&B Realizacja 19" />
+        <a href="#img-20" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">19 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-20" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-19" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/QFFGpqBy/576426435-122148394208830480-5026909477048386370-n.jpg" alt="K&B Realizacja 20" />
+        <a href="#img-21" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">20 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-21" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-20" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/qY9sC1MK/576135838-122148394196830480-5473489816654718306-n.jpg" alt="K&B Realizacja 21" />
+        <a href="#img-22" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">21 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-22" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-21" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/fY6gzmSB/575306159-122148394202830480-5080061320340331006-n.jpg" alt="K&B Realizacja 22" />
+        <a href="#img-23" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">22 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-23" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-22" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/jv2YzRq5/574516358-122148394160830480-5034614619717765103-n.jpg" alt="K&B Realizacja 23" />
+        <a href="#img-24" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">23 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-24" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-23" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/jZV7SxJ7/574246026-122148394190830480-3694605928811802319-n.jpg" alt="K&B Realizacja 24" />
+        <a href="#img-25" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">24 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-25" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-24" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/Xr8pB34q/574103859-122148394184830480-4968537552554761404-n.jpg" alt="K&B Realizacja 25" />
+        <a href="#img-26" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">25 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-26" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-25" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/zh1R7GR7/573673322-122148394154830480-4581297120786524317-n.jpg" alt="K&B Realizacja 26" />
+        <a href="#img-27" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">26 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+
+    <div id="img-27" class="lightbox-modal">
+      <a href="#realizacje" class="lightbox-backdrop"></a>
+      <div class="lightbox-box blueprint-frame blueprint-frame-light">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+        <a href="#realizacje" class="lightbox-close" title="Zamknij">×</a>
+        <a href="#img-26" class="lightbox-nav lightbox-prev" title="Poprzednie">‹</a>
+        <img src="https://i.ibb.co/v428f5nk/572978931-122148394166830480-6074128537446540306-n.jpg" alt="K&B Realizacja 27" />
+        <a href="#img-1" class="lightbox-nav lightbox-next" title="Następne">›</a>
+        <div class="lightbox-caption">27 / 27 · K&B MEBLE NA WYMIAR</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPINIE (REVIEW) SECTION -->
+  <section id="opinie" class="opinie-section">
+    <div class="container">
+      <span class="section-label">OPINIE</span>
+      
+      <div class="dim-line">
+        <span class="dim-tick"></span>
+        <span class="dim-shaft"></span>
+        <span class="dim-label">na wymiar</span>
+        <span class="dim-shaft"></span>
+        <span class="dim-tick"></span>
+      </div>
+
+      <h2 class="section-title">Co mówią klienci</h2>
+
+      <div class="review-card blueprint-frame">
+        <span class="bf-tr"></span><span class="bf-bl"></span>
+
+        <span class="review-quote-mark">“</span>
+        <blockquote class="review-quote">
+          "Długo szukałam dobrego stolarza. Było warto. Wykonanie na najwyższym poziomie. Wspaniała komunikacja i współpraca. Do tego najlepsza jakość. Polecam z czystym sumieniem."
+        </blockquote>
+
+        <div class="review-stars">★★★★★</div>
+        <div class="review-author">Klientka K&B Meble Na Wymiar</div>
+
+        <a href="https://www.facebook.com/profile.php?id=61565983573039" target="_blank" rel="noopener" class="review-fb-link">
+          Zobacz więcej opinii na Facebooku →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT SECTION -->
+  <section id="kontakt" class="kontakt-section">
+    <div class="container">
+      <span class="section-label">KONTAKT I BEZPŁATNA WYCENA</span>
+      
+      <div class="dim-line">
+        <span class="dim-tick"></span>
+        <span class="dim-shaft"></span>
+        <span class="dim-label">na wymiar</span>
+        <span class="dim-shaft"></span>
+        <span class="dim-tick"></span>
+      </div>
+
+      <h2 class="section-title">Skontaktuj się z nami</h2>
+
+      <div class="kontakt-grid">
+        <div class="kontakt-card blueprint-frame">
+          <span class="bf-tr"></span><span class="bf-bl"></span>
+
+          <div class="kontakt-item">
+            <span class="kontakt-label">TELEFON / BEZPŁATNY POMIAR</span>
+            <a href="tel:510864253" class="kontakt-val">510 864 253</a>
+          </div>
+
+          <div class="kontakt-item">
+            <span class="kontakt-label">WIADOMOŚĆ</span>
+            <a href="https://wa.me/48510864253" target="_blank" rel="noopener" class="kontakt-sublink">
+              💬 Napisz bezpośrednio na WhatsApp
+            </a>
+          </div>
+
+          <div class="kontakt-item">
+            <span class="kontakt-label">SOCIAL MEDIA</span>
+            <a href="https://www.facebook.com/profile.php?id=61565983573039" target="_blank" rel="noopener" class="kontakt-sublink">
+              f / K&B Meble Na Wymiar na Facebooku
+            </a>
+          </div>
+
+          <div class="kontakt-item" style="margin-top: 32px;">
+            <a href="tel:510864253" class="btn btn-wood" style="width: 100%;">ZADZWOŃ: 510 864 253</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="https://i.ibb.co/R4dgc0YM/576452299-122148394136830480-8016820208270532260-n.jpg" alt="K&B" style="width:28px; height:28px; border-radius:2px;" />
+        <span class="footer-brand-title">K&B Meble Na Wymiar</span>
+      </div>
+
+      <div class="dim-line dim-line-light">
+        <span class="dim-tick"></span>
+        <span class="dim-shaft"></span>
+        <span class="dim-label">na wymiar</span>
+        <span class="dim-shaft"></span>
+        <span class="dim-tick"></span>
+      </div>
+
+      <div class="footer-area-list">
+        Jeziorany · Lidzbark Warmiński · Bartoszyce · Olsztyn · Biskupiec · Barczewo · Bisztynek
+      </div>
+
+      <div>
+        Tel: <a href="tel:510864253" style="color: #FFFFFF;">510 864 253</a> &nbsp;·&nbsp;
+        <a href="https://www.facebook.com/profile.php?id=61565983573039" target="_blank" rel="noopener" style="color: #FFFFFF;">Facebook</a>
+      </div>
+
+      <div class="footer-copy">
+        © 2026 K&B Meble Na Wymiar. Wszelkie prawa zastrzeżone. Precyzyjna stolarka dla Warmii.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "K&B Meble Na Wymiar",
+  "description": "Precyzyjna stolarka i meble na wymiar – Jeziorany, Lidzbark Warmiński, Olsztyn i cała Warmia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
